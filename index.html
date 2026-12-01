@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/ladybug.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Catarina — Ropa</title>
+    <meta name="description" content="Catarina: ropa hecha con cariño. Camisas, chamarras, vestidos y accesorios.">
+</head>
+<body>
+    <div class="announce">Envíos a todo México · <a href="inquiry.html">Agenda tu consulta personal</a></div>
+
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Catarina — Inicio">
+            <img src="images/ladybug.svg" alt="" class="brand-bug">
+            <img src="images/catarina.svg" alt="Catarina" class="brand-word">
+        </a>
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
+                <li><a href="clothes.html">Ropa</a></li>
+                <li><a href="inquiry.html">Consulta Personal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-media">
+                <img src="images/fotos/estambre-mostaza.jpg" alt="Cono de estambre color mostaza">
+            </div>
+            <div class="hero-copy">
+                <p class="eyebrow">Tejido en México</p>
+                <h1 class="display">Tejido con alma</h1>
+                <p>Suéteres y pantalones de punto hechos en nuestro taller, hilo por hilo. Elige tu color o pídelo a la medida.</p>
+                <div class="btn-row">
+                    <a href="clothes.html" class="btn btn-dark">Comprar</a>
+                    <a href="inquiry.html" class="btn btn-outline">Personalizar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- New arrivals rail (filled by script.js) -->
+        <h2 class="section-title">Lo nuevo <a href="clothes.html">Ver todo</a></h2>
+        <div class="rail" id="new-rail"></div>
+
+        <!-- Color picker banner -->
+        <section class="color-banner reveal">
+            <div class="color-banner-copy">
+                <p class="eyebrow">Pantalón Tejido Cable</p>
+                <h2 class="display">8 colores.<br>Uno es tuyo.</h2>
+                <div class="color-picker" id="home-colors"></div>
+            </div>
+            <img src="images/productos/pantalon-cable-colores.jpg" alt="Pantalón tejido cable en 8 colores">
+        </section>
+
+        <!-- Yarn & thread catalog -->
+        <div class="catalog-head">
+            <div>
+                <h2>Nuestro catálogo de estambres e hilos</h2>
+                <p>Todos los colores que tenemos en el taller. Elige uno y te tejemos tu pieza en ese color.</p>
+            </div>
+            <div class="catalog-tabs" id="catalog-tabs">
+                <button type="button" data-k="estambre">Estambre (9)</button>
+                <button type="button" data-k="hilo">Hilo (9)</button>
+            </div>
+        </div>
+        <div class="catalog-banner reveal"><img src="images/catalogo/linea-estambre.jpg" alt="Conos de estambre en todos los colores" id="catalog-banner-img"></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+
+        <!-- Feature tiles -->
+        <h2 class="section-title">Destacado</h2>
+        <section class="tiles">
+            <a href="clothes.html?cat=Su%C3%A9teres" class="tile reveal">
+                <img src="images/productos/detalle-rayas-marfil.jpg" alt="Suéter de rayas marfil">
+                <div class="tile-copy">
+                    <p class="eyebrow">Colección</p>
+                    <h3 class="display">Suéteres</h3>
+                    <span class="btn btn-light">Comprar</span>
+                </div>
+            </a>
+            <a href="inquiry.html" class="tile reveal">
+                <img src="images/fotos/hilos.jpg" alt="Hilos de colores">
+                <div class="tile-copy">
+                    <p class="eyebrow">Hecho para ti</p>
+                    <h3 class="display">Personaliza</h3>
+                    <span class="btn btn-light">Elegir colores</span>
+                </div>
+            </a>
+        </section>
+
+        <!-- Showpieces (filled by script.js) -->
+        <h2 class="section-title">Piezas de colección</h2>
+        <section class="showcase" id="showcase"></section>
+
+        <!-- Brand story -->
+        <section class="story reveal">
+            <img src="images/ladybug.svg" alt="">
+            <h2 class="display">Pequeña pero<br>con carácter</h2>
+            <p>La catarina es símbolo de buena suerte. Cada pieza sale de nuestro taller con estambre seleccionado a mano. Si buscas un color o una talla especial, te la tejemos.</p>
+            <a href="inquiry.html" class="btn btn-dark">Agendar consulta</a>
+        </section>
+    </main>
+
+    <!-- Quick view -->
+    <div class="modal" id="quickview" role="dialog" aria-modal="true" aria-label="Vista rápida">
+        <div class="modal-box">
+            <div class="qv-media">
+                <img class="qv-main" src="" alt="">
+                <div class="qv-thumbs"></div>
+            </div>
+            <div class="modal-info">
+                <button class="modal-close" aria-label="Cerrar">&times;</button>
+                <h2></h2>
+                <div class="card-cat"></div>
+                <div class="card-price"></div>
+                <p class="desc"></p>
+                <div class="qv-color-block">
+                    <p class="sizes-label">Color: <span class="qv-color-name"></span></p>
+                    <div class="qv-colors"></div>
+                </div>
+                <p class="sizes-label">Selecciona tu talla</p>
+                <div class="sizes"></div>
+                <a href="inquiry.html" class="btn btn-dark ask">Consultar disponibilidad</a>
+                <a href="inquiry.html" class="btn btn-outline">Pedir a la medida</a>
+                <ul class="qv-details"></ul>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/catarina.svg" alt="Catarina">
+                <p>Ropa tejida con cariño en nuestro taller en México.</p>
+                <p class="footer-mail"><a href="mailto:ropacatarina@gmail.com">ropacatarina@gmail.com</a></p>
+            </div>
+            <div>
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="clothes.html">Todo</a></li>
+                    <li><a href="clothes.html?cat=Su%C3%A9teres">Suéteres</a></li>
+                    <li><a href="clothes.html?cat=Pantalones">Pantalones</a></li>
+                    <li><a href="index.html#catalog-tabs">Estambres e hilos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="inquiry.html">Consulta personal</a></li>
+                    <li><a href="inquiry.html">Guía de tallas</a></li>
+                    <li><a href="inquiry.html">Envíos y devoluciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <div class="social">
+                    <a href="mailto:ropacatarina@gmail.com" aria-label="Correo"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> Catarina. Todos los derechos reservados.</span>
+            <span>Hecho en México</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

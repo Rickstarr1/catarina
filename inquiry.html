@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/ladybug.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Consulta Personal — Catarina</title>
+</head>
+<body>
+    <div class="announce">Envíos a todo México · <a href="inquiry.html">Agenda tu consulta personal</a></div>
+
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Catarina — Inicio">
+            <img src="images/ladybug.svg" alt="" class="brand-bug">
+            <img src="images/catarina.svg" alt="Catarina" class="brand-word">
+        </a>
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="clothes.html">Ropa</a></li>
+                <li><a href="inquiry.html" class="active" aria-current="page">Consulta Personal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Scrolling showcase: clothes alternating with yarn & thread (filled by script.js) -->
+    <div class="showcase-strip" aria-hidden="true">
+        <div class="strip-track" id="strip-track"></div>
+    </div>
+
+    <main class="inquiry">
+        <section class="inquiry-intro reveal">
+            <p class="eyebrow">Atención uno a uno</p>
+            <h1 class="display">Consulta<br>personal</h1>
+            <p>¿Buscas una talla especial, otro color o una pieza hecha a la medida? Elige el estambre, el cordón y el hilo de tu prenda y te respondemos en menos de 24 horas.</p>
+            <ul class="info-list">
+                <li><span>Correo</span><span><a href="mailto:ropacatarina@gmail.com">ropacatarina@gmail.com</a></span></li>
+                <li><span>Horario</span><span>Lunes a sábado, 10:00 – 19:00</span></li>
+                <li><span>Respuesta</span><span>Menos de 24 horas</span></li>
+                <li><span>Piezas a la medida</span><span>Tejidas en 2 a 3 semanas</span></li>
+            </ul>
+            <img src="images/fotos/conos-estambre.jpg" alt="Conos de estambre en el taller" class="inquiry-photo">
+        </section>
+
+        <section class="reveal">
+            <form id="inquiry-form" class="form" novalidate>
+                <p class="form-label">¿En qué te podemos ayudar?</p>
+                <div class="chip-group">
+                    <input type="radio" name="tipo" id="t1" value="Pieza a la medida" checked><label for="t1">Pieza a la medida</label>
+                    <input type="radio" name="tipo" id="t2" value="Asesoría de estilo"><label for="t2">Asesoría de estilo</label>
+                    <input type="radio" name="tipo" id="t3" value="Pedido especial"><label for="t3">Pedido especial</label>
+                    <input type="radio" name="tipo" id="t4" value="Mayoreo / eventos"><label for="t4">Mayoreo / eventos</label>
+                </div>
+
+                <div class="row">
+                    <div class="field"><input id="nombre" name="nombre" required autocomplete="name" placeholder=" "><label for="nombre">Nombre*</label></div>
+                    <div class="field"><input id="correo" name="correo" type="email" required autocomplete="email" placeholder=" "><label for="correo">Correo electrónico*</label></div>
+                </div>
+                <div class="row">
+                    <div class="field"><input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder=" "><label for="telefono">Teléfono</label></div>
+                    <div class="field select">
+                        <select id="contacto" name="contacto">
+                            <option>Correo</option>
+                            <option>WhatsApp</option>
+                            <option>Llamada</option>
+                        </select>
+                        <label for="contacto">Contacto preferido</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="field select"><select id="producto" name="producto"></select><label for="producto">Producto de interés</label></div>
+                    <div class="field select">
+                        <select id="talla" name="talla">
+                            <option value="">No sé mi talla</option>
+                            <option>XS</option><option>S</option><option>M</option>
+                            <option>L</option><option>XL</option><option>XXL</option>
+                        </select>
+                        <label for="talla">Talla</label>
+                    </div>
+                </div>
+                <p class="form-label">Personaliza tu pieza</p>
+                <div id="options"></div>
+
+                <div class="field"><textarea id="mensaje" name="mensaje" required placeholder=" "></textarea><label for="mensaje">Cuéntanos más*</label></div>
+
+                <!-- hidden anti-spam field: people never see it, bots fill it in -->
+                <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="form-note">Te responderemos al correo que nos dejes, en menos de 24 horas.</p>
+                <div><button type="submit" class="btn btn-dark">Enviar consulta</button></div>
+                <div class="form-success" id="form-success" role="status">¡Gracias! Recibimos tu consulta y te contestaremos muy pronto.</div>
+                <div class="form-success form-error" id="form-error" role="alert">No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a <a href="mailto:ropacatarina@gmail.com"><strong>ropacatarina@gmail.com</strong></a>.</div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Quick view -->
+    <div class="modal" id="quickview" role="dialog" aria-modal="true" aria-label="Vista rápida">
+        <div class="modal-box">
+            <div class="qv-media">
+                <img class="qv-main" src="" alt="">
+                <div class="qv-thumbs"></div>
+            </div>
+            <div class="modal-info">
+                <button class="modal-close" aria-label="Cerrar">&times;</button>
+                <h2></h2>
+                <div class="card-cat"></div>
+                <div class="card-price"></div>
+                <p class="desc"></p>
+                <div class="qv-color-block">
+                    <p class="sizes-label">Color: <span class="qv-color-name"></span></p>
+                    <div class="qv-colors"></div>
+                </div>
+                <p class="sizes-label">Selecciona tu talla</p>
+                <div class="sizes"></div>
+                <a href="inquiry.html" class="btn btn-dark ask">Consultar disponibilidad</a>
+                <a href="inquiry.html" class="btn btn-outline">Pedir a la medida</a>
+                <ul class="qv-details"></ul>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/catarina.svg" alt="Catarina">
+                <p>Ropa tejida con cariño en nuestro taller en México.</p>
+                <p class="footer-mail"><a href="mailto:ropacatarina@gmail.com">ropacatarina@gmail.com</a></p>
+            </div>
+            <div>
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="clothes.html">Todo</a></li>
+                    <li><a href="clothes.html?cat=Su%C3%A9teres">Suéteres</a></li>
+                    <li><a href="clothes.html?cat=Pantalones">Pantalones</a></li>
+                    <li><a href="index.html#catalog-tabs">Estambres e hilos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="inquiry.html">Consulta personal</a></li>
+                    <li><a href="inquiry.html">Guía de tallas</a></li>
+                    <li><a href="inquiry.html">Envíos y devoluciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <div class="social">
+                    <a href="mailto:ropacatarina@gmail.com" aria-label="Correo"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> Catarina. Todos los derechos reservados.</span>
+            <span>Hecho en México</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

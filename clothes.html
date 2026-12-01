@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/ladybug.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Ropa — Catarina</title>
+</head>
+<body>
+    <div class="announce">Envíos a todo México · <a href="inquiry.html">Agenda tu consulta personal</a></div>
+
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Catarina — Inicio">
+            <img src="images/ladybug.svg" alt="" class="brand-bug">
+            <img src="images/catarina.svg" alt="Catarina" class="brand-word">
+        </a>
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="clothes.html" class="active" aria-current="page">Ropa</a></li>
+                <li><a href="inquiry.html">Consulta Personal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="shop-head">
+            <h1>Ropa <span id="count"></span></h1>
+            <label>Ordenar por:
+                <select id="sort">
+                    <option value="featured">Destacado</option>
+                    <option value="new">Lo más nuevo</option>
+                    <option value="low">Precio: menor a mayor</option>
+                    <option value="high">Precio: mayor a menor</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="shop-layout">
+            <aside class="filters">
+                <ul class="cats" id="cats"></ul>
+                <div class="extra">
+                    <h3>Color</h3>
+                    <div class="color-filter" id="color-filter"></div>
+                </div>
+            </aside>
+            <section class="product-grid" id="product-grid"></section>
+        </div>
+    </main>
+
+    <!-- Quick view -->
+    <div class="modal" id="quickview" role="dialog" aria-modal="true" aria-label="Vista rápida">
+        <div class="modal-box">
+            <div class="qv-media">
+                <img class="qv-main" src="" alt="">
+                <div class="qv-thumbs"></div>
+            </div>
+            <div class="modal-info">
+                <button class="modal-close" aria-label="Cerrar">&times;</button>
+                <h2></h2>
+                <div class="card-cat"></div>
+                <div class="card-price"></div>
+                <p class="desc"></p>
+                <div class="qv-color-block">
+                    <p class="sizes-label">Color: <span class="qv-color-name"></span></p>
+                    <div class="qv-colors"></div>
+                </div>
+                <p class="sizes-label">Selecciona tu talla</p>
+                <div class="sizes"></div>
+                <a href="inquiry.html" class="btn btn-dark ask">Consultar disponibilidad</a>
+                <a href="inquiry.html" class="btn btn-outline">Pedir a la medida</a>
+                <ul class="qv-details"></ul>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/catarina.svg" alt="Catarina">
+                <p>Ropa tejida con cariño en nuestro taller en México.</p>
+                <p class="footer-mail"><a href="mailto:ropacatarina@gmail.com">ropacatarina@gmail.com</a></p>
+            </div>
+            <div>
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="clothes.html">Todo</a></li>
+                    <li><a href="clothes.html?cat=Su%C3%A9teres">Suéteres</a></li>
+                    <li><a href="clothes.html?cat=Pantalones">Pantalones</a></li>
+                    <li><a href="index.html#catalog-tabs">Estambres e hilos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="inquiry.html">Consulta personal</a></li>
+                    <li><a href="inquiry.html">Guía de tallas</a></li>
+                    <li><a href="inquiry.html">Envíos y devoluciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Síguenos</h4>
+                <div class="social">
+                    <a href="mailto:ropacatarina@gmail.com" aria-label="Correo"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> Catarina. Todos los derechos reservados.</span>
+            <span>Hecho en México</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
