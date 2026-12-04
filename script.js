@@ -105,6 +105,11 @@ const OPTIONS = [
     }
 ];
 
+/* WhatsApp: country code + number, digits only (US +1 312-978-1993).
+   To switch to the business number later, change only this line. */
+const WHATSAPP_NUMBER = '13129781993';
+const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const money = n => '$' + n.toLocaleString('es-MX') + ' MXN';
 const findProduct = id => PRODUCTS.find(p => p.id === id);
@@ -173,6 +178,12 @@ function setupModal() {
         const q = new URLSearchParams({ producto: cur.name, color: cur.variants[vi].color });
         if (size) q.set('talla', size);
         ask.href = 'inquiry.html?' + q.toString();
+        const wa = $('.qv-whatsapp');
+        if (wa) {
+            const color = cur.variants.length > 1 ? ` en color ${cur.variants[vi].color}` : '';
+            const talla = size ? `, talla ${size}` : '';
+            wa.href = waLink(`Hola Catarina, me interesa el ${cur.name}${color}${talla}. ¿Está disponible?`);
+        }
     }
 
     function showVariant(i) {
@@ -473,7 +484,14 @@ function setupInquiry() {
     });
 }
 
+function setupWhatsApp() {
+    document.querySelectorAll('[data-wa]').forEach(a => {
+        a.href = waLink(a.dataset.wa || 'Hola Catarina, tengo una pregunta.');
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    setupWhatsApp();
     setupHeader();
     setupModal();
     setupHome();

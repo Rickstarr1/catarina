@@ -142,6 +142,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .btn-dark:hover { background: #3a3a3a; border-color: #3a3a3a; }
 .btn-light { background: var(--white); color: var(--black); border-color: var(--white); }
 .btn-light:hover { background: var(--gray-300); border-color: var(--gray-300); }
+.btn-whatsapp { background: #25d366; color: #0b2e17; border-color: #25d366; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-whatsapp:hover { background: #1ebe5a; border-color: #1ebe5a; }
+.btn-whatsapp i { font-size: 18px; }
+.wa-cta { margin-top: 4px; }
 .btn-outline { background: transparent; color: var(--black); border-color: var(--gray-300); }
 .btn-outline:hover { border-color: var(--black); }
 
