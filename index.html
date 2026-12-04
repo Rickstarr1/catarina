@@ -13,7 +13,7 @@
     <meta name="description" content="Catarina: ropa hecha con cariño. Camisas, chamarras, vestidos y accesorios.">
 </head>
 <body>
-    <div class="announce">Envíos a todo México · <a href="inquiry.html">Agenda tu consulta personal</a></div>
+    <div class="announce announce-visit"><svg class="pin-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><span data-visit-bar>Cada domingo en <strong>Plaza Textil Metropolitana</strong>, Moroleón</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaza+Textil+Metropolitana%2C+Morole%C3%B3n%2C+Gto." target="_blank" rel="noopener">Cómo llegar →</a></div>
 
     <header class="site-header">
         <a href="index.html" class="brand" aria-label="Catarina — Inicio">
@@ -34,6 +34,47 @@
     </header>
 
     <main>
+        <!-- Puesto físico: lo primero que ven -->
+        <section class="visit" aria-labelledby="visit-title">
+            <div class="visit-copy">
+                <p class="visit-status" data-visit-status><span class="dot" aria-hidden="true"></span><span data-visit-status-text>Te esperamos este domingo</span></p>
+                <h2 class="display" id="visit-title">Visítanos<br>los domingos</h2>
+                <p class="visit-place"><strong>Plaza Textil Metropolitana</strong><br>Moroleón, Guanajuato</p>
+                <p class="visit-hours" data-visit-hours>Todos los domingos</p>
+                <div class="btn-row visit-buttons">
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaza+Textil+Metropolitana%2C+Morole%C3%B3n%2C+Gto." class="btn btn-dark" target="_blank" rel="noopener"><svg class="pin-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg> Cómo llegar</a>
+                    <a href="#" data-wa="Hola Catarina, ¿van a estar este domingo en la Plaza Textil Metropolitana?" class="btn btn-whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Avisos por WhatsApp</a>
+                </div>
+            </div>
+            <div class="visit-map" data-visit-map>
+                <!-- Mapa ilustrado (no carga nada de Google hasta que la persona lo pide) -->
+                <svg class="map-art" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="600" height="420" fill="#eef0ec"/>
+                    <path d="M330 0 L600 0 L600 120 Z" fill="#cfe8f3"/>
+                    <g fill="#f7f2e4" stroke="#e6dfcb" stroke-width="2">
+                        <rect x="40" y="40" width="120" height="80" rx="4"/><rect x="180" y="30" width="90" height="110" rx="4"/>
+                        <rect x="380" y="150" width="150" height="70" rx="4"/><rect x="410" y="240" width="140" height="90" rx="4"/>
+                        <rect x="60" y="250" width="110" height="120" rx="4"/><rect x="200" y="300" width="120" height="90" rx="4"/>
+                        <rect x="40" y="150" width="70" height="70" rx="4"/>
+                    </g>
+                    <g stroke="#ffffff" stroke-linecap="round" fill="none">
+                        <path d="M0 230 C 160 250, 330 280, 600 360" stroke-width="22"/>
+                        <path d="M250 420 L 400 0" stroke-width="18"/>
+                        <path d="M330 260 C 380 230, 470 225, 600 250" stroke-width="12"/>
+                    </g>
+                    <g font-family="Inter, Arial, sans-serif" font-size="13" fill="#8a8f86" font-weight="600" letter-spacing=".5">
+                        <text x="60" y="226" transform="rotate(5 60 226)">Obreros Libres</text>
+                        <text x="470" y="236" transform="rotate(5 470 236)">De Uriangato</text>
+                    </g>
+                </svg>
+                <div class="map-pin" aria-hidden="true">
+                    <img src="images/ladybug.svg" alt="">
+                </div>
+                <div class="map-label"><strong>Plaza Textil Metropolitana</strong><span>Puesto Catarina · domingos</span></div>
+                <button type="button" class="btn btn-light map-load" data-load-map>Ver mapa interactivo</button>
+            </div>
+        </section>
+
         <!-- Hero -->
         <section class="hero">
             <div class="hero-media">
@@ -177,7 +218,7 @@
         </div>
         <div class="footer-bottom">
             <span>© <span id="year"></span> Catarina. Todos los derechos reservados.</span>
-            <span>Uriangato, Guanajuato · Hecho en México · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
+            <span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaza+Textil+Metropolitana%2C+Morole%C3%B3n%2C+Gto." target="_blank" rel="noopener">Domingos en Plaza Textil Metropolitana</a> · Hecho en México · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
         </div>
     </footer>
 

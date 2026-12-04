@@ -110,6 +110,17 @@ const OPTIONS = [
 const WHATSAPP_NUMBER = '13129781993';
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
+/* Puesto físico. Pon el horario cuando lo tengas, por ejemplo: open: '09:00', close: '15:00'
+   (déjalo en null para que solo diga "Todos los domingos"). */
+const LOCATION = {
+    place: 'Plaza Textil Metropolitana',
+    city: 'Moroleón',
+    day: 0,            // 0 = domingo
+    open: null,
+    close: null,
+    mapEmbed: 'https://www.google.com/maps?q=Plaza+Textil+Metropolitana,+Morole%C3%B3n,+Guanajuato&output=embed'
+};
+
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const money = n => '$' + n.toLocaleString('es-MX') + ' MXN';
 const findProduct = id => PRODUCTS.find(p => p.id === id);
@@ -484,6 +495,50 @@ function setupInquiry() {
     });
 }
 
+/* ---------- Puesto físico: estado según el día (hora de México) ---------- */
+function setupLocation() {
+    const params = new URLSearchParams(location.search);
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(now).reduce((o, p) => (o[p.type] = p.value, o), {});
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    let dow = days.indexOf(parts.weekday);
+    let mins = (+parts.hour) * 60 + (+parts.minute);
+    if (params.get('dia') === 'domingo') { dow = LOCATION.day; mins = 11 * 60; }   // vista previa
+    if (params.get('dia') === 'sabado') { dow = (LOCATION.day + 6) % 7; }
+
+    const toMin = t => t ? (+t.split(':')[0]) * 60 + (+t.split(':')[1]) : null;
+    const o = toMin(LOCATION.open), c = toMin(LOCATION.close);
+    const hasHours = o !== null && c !== null;
+    const hoursText = hasHours ? `Domingos · ${LOCATION.open} – ${LOCATION.close}` : 'Todos los domingos';
+    const isDay = dow === LOCATION.day;
+    const openNow = isDay && (!hasHours || (mins >= o && mins < c));
+    const before = isDay && hasHours && mins < o;
+    const after = isDay && hasHours && mins >= c;
+
+    let status, live = false;
+    if (openNow) { status = hasHours ? `Hoy estamos aquí hasta las ${LOCATION.close}` : 'Hoy domingo estamos aquí'; live = true; }
+    else if (before) status = `Hoy abrimos a las ${LOCATION.open}`;
+    else if (after) status = 'Te esperamos el próximo domingo';
+    else if (dow === (LOCATION.day + 6) % 7) status = 'Mañana domingo te esperamos';
+    else status = 'Te esperamos este domingo';
+
+    document.querySelectorAll('[data-visit-status-text]').forEach(el => el.textContent = status);
+    document.querySelectorAll('[data-visit-status]').forEach(el => el.classList.toggle('live', live));
+    document.querySelectorAll('[data-visit-hours]').forEach(el => el.textContent = hoursText);
+    document.querySelectorAll('[data-visit-bar]').forEach(el => {
+        el.innerHTML = (openNow ? '<strong>Hoy</strong> estamos en ' : 'Cada domingo en ') +
+            `<strong>${LOCATION.place}</strong><span class="announce-city">, ${LOCATION.city}</span>` + (hasHours ? ` · ${LOCATION.open}–${LOCATION.close}` : '');
+    });
+
+    // interactive map only loads when the visitor asks for it
+    document.querySelectorAll('[data-load-map]').forEach(btn => btn.addEventListener('click', () => {
+        const box = btn.closest('[data-visit-map]');
+        box.innerHTML = `<iframe src="${LOCATION.mapEmbed}" title="Mapa: ${LOCATION.place}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+        box.classList.add('is-live');
+    }));
+}
+
 function setupWhatsApp() {
     document.querySelectorAll('[data-wa]').forEach(a => {
         a.href = waLink(a.dataset.wa || 'Hola Catarina, tengo una pregunta.');
@@ -492,6 +547,7 @@ function setupWhatsApp() {
 
 document.addEventListener('DOMContentLoaded', () => {
     setupWhatsApp();
+    setupLocation();
     setupHeader();
     setupModal();
     setupHome();
